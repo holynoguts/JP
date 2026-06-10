@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home - JPEGMAFIA Store</title>
+    <link rel="stylesheet" href="style-shop.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <input type="radio" name="category" id="cat-all" checked>
+    <input type="radio" name="category" id="cat-music">
+    <input type="radio" name="category" id="cat-accessories">
+    <input type="radio" name="category" id="cat-hats">
+    <input type="radio" name="category" id="cat-tees">
+    <input type="radio" name="category" id="cat-sweaters">
+    <input type="radio" name="category" id="cat-outerwear">
+    <input type="radio" name="category" id="cat-bottoms">
+
+    <aside class="sidebar">
+        <div class="window-controls">
+            <span class="dot red"></span>
+            <span class="dot yellow"></span>
+            <span class="dot green"></span>
+        </div>
+        <div class="sidebar-menu">
+            <div class="menu-group">
+                <h3 class="menu-title">Categories</h3>
+                <ul>
+                    <li><label for="cat-all" class="menu-item l-all" onclick="setCategory('all')"><i class="fa-regular fa-folder"></i> ALL</label></li>
+                    <li><label for="cat-music" class="menu-item l-music" onclick="setCategory('music')"><i class="fa-regular fa-folder"></i> MUSIC</label></li>
+                    <li><label for="cat-accessories" class="menu-item l-accessories" onclick="setCategory('accessories')"><i class="fa-regular fa-folder"></i> ACCESSORIES</label></li>
+                    <li><label for="cat-hats" class="menu-item l-hats" onclick="setCategory('hats')"><i class="fa-regular fa-folder"></i> HATS</label></li>
+                    <li><label for="cat-tees" class="menu-item l-tees" onclick="setCategory('tees')"><i class="fa-regular fa-folder"></i> TEES</label></li>
+                    <li><label for="cat-sweaters" class="menu-item l-sweaters" onclick="setCategory('sweaters')"><i class="fa-regular fa-folder"></i> SWEATERS</label></li>
+                    <li><label for="cat-outerwear" class="menu-item l-outerwear" onclick="setCategory('outerwear')"><i class="fa-regular fa-folder"></i> OUTERWEAR</label></li>
+                    <li><label for="cat-bottoms" class="menu-item l-bottoms" onclick="setCategory('bottoms')"><i class="fa-regular fa-folder"></i> BOTTOMS</label></li>
+                </ul>
+            </div>
+            <div class="menu-group">
+                <h3 class="menu-title">Locations</h3>
+                <ul>
+                    <li><a href="cart.html" class="menu-item"><i class="fa-solid fa-cart-shopping"></i> Cart <span class="cart-count">0</span></a></li>
+                    <li><a href="auth.html" class="menu-item"><i class="fa-regular fa-user"></i> Account</a></li>
+                </ul>
+            </div>
+            <div class="menu-group">
+                <h3 class="menu-title">Other</h3>
+                <ul>
+                    <li><a href="privacy.html" target="_blank" class="menu-item"><i class="fa-regular fa-file"></i> Privacy Policy</a></li>
+                    <li><a href="terms.html" target="_blank" class="menu-item"><i class="fa-regular fa-file"></i> Terms & Conditions</a></li>
+                </ul>
+            </div>
+        </div>
+    </aside>
+
+    <main class="main-content">
+        <header class="top-bar">
+            <h1 class="page-title t-all" style="max-width: 150px;">Catalog</h1>
+            
+            <div style="display: flex; gap: 15px; margin-left: auto; align-items: center; width: 60%; justify-content: flex-end;">
+                <div style="position: relative; width: 60%; max-width: 300px;">
+                    <i class="fa-solid fa-magnifying-glass" style="position: absolute; left: 10px; top: 10px; color: #888; font-size: 12px;"></i>
+                    <input type="text" id="search-input" placeholder="Search products..." style="width: 100%; padding: 7px 10px 7px 30px; border: 1px solid #ddd; border-radius: 6px; font-size: 13px; background: #fff;">
+                </div>
+                <select id="sort-select" style="padding: 6px 10px; border: 1px solid #ddd; border-radius: 6px; font-size: 13px; background: #fff; color: #333; cursor: pointer;">
+                    <option value="default">Default Sorting</option>
+                    <option value="price-low">Price: Low to High</option>
+                    <option value="price-high">Price: High to Low</option>
+                    <option value="alpha">Alphabetical (A-Z)</option>
+                </select>
+            </div>
+        </header>
+
+        <div class="product-container">
+            <div class="product-grid" id="catalog-grid">
+                <p style="color: #888; font-size:13px; padding:20px;">Bye!</p>
+            </div>
+        </div>
+
+        <footer class="status-bar">
+            <i class="fa-solid fa-hard-drive"></i>
+            <span>Jpegmafia HD</span>
+            <i class="fa-solid fa-chevron-right separator"></i>
+            <i class="fa-regular fa-folder"></i>
+            <span>Products</span>
+        </footer>
+    </main>
+
+    <script src="JS/models.js"></script>
+    <script src="JS/api.js"></script>
+    <script src="JS/header.js"></script>
+    <script>
+        let allProducts = [];
+        let currentCategory = 'all';
+
+        document.addEventListener("DOMContentLoaded", async () => {
+            allProducts = await ApiService.getProducts();
+            document.getElementById("search-input").addEventListener("input", filterAndRender);
+            document.getElementById("sort-select").addEventListener("change", filterAndRender);
+            filterAndRender();
+        });
+
+        function setCategory(category) {
+            currentCategory = category;
+            filterAndRender();
+        }
+
+        function filterAndRender() {
+            const searchKeyword = document.getElementById("search-input").value.toLowerCase().trim();
+            const sortOption = document.getElementById("sort-select").value;
+            const grid = document.getElementById("catalog-grid");
+            
+            let filtered = allProducts.filter(p => {
+                const matchesCategory = (currentCategory === 'all' || p.category === currentCategory);
+                const matchesSearch = p.title.toLowerCase().includes(searchKeyword);
+                return matchesCategory && matchesSearch;
+            });
+
+            if (sortOption === "price-low") {
+                filtered.sort((a, b) => a.price - b.price);
+            } else if (sortOption === "price-high") {
+                filtered.sort((a, b) => b.price - a.price);
+            } else if (sortOption === "alpha") {
+                filtered.sort((a, b) => a.title.localeCompare(b.title));
+            }
+
+            grid.innerHTML = "";
+            if (filtered.length === 0) {
+                grid.innerHTML = `<p style="color: #888; font-size: 13px; padding: 20px;">No products match your criteria.</p>`;
+                return;
+            }
+
+            filtered.forEach(p => {
+                grid.innerHTML += `
+                    <div class="product-card c-${p.category}" onclick="window.location.href='product.html?id=${p.id}'">
+                        <div class="image-box">
+                            <img src="${p.image}" alt="${p.title}">
+                        </div>
+                        <div class="info">
+                            <h2 class="p-name">${p.title}</h2>
+                            <p class="p-price">₸${p.price.toLocaleString()}.00</p>
+                        </div>
+                    </div>
+                `;
+            });
+        }
+    </script>
+</body>
+</html>

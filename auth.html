@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Account - JPEGMAFIA Store</title>
+    <link rel="stylesheet" href="style-shop.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <aside class="sidebar">
+        <div class="sidebar-menu">
+            <div class="menu-group">
+                <h3 class="menu-title">Navigation</h3>
+                <ul>
+                    <li><a href="index.html" class="menu-item"><i class="fa-solid fa-house"></i> Home</a></li>
+                    <li><a href="cart.html" class="menu-item"><i class="fa-solid fa-cart-shopping"></i> Cart <span class="cart-count">0</span></a></li>
+                    <li><a href="auth.html" class="menu-item" style="background-color: #dcdcdc;"><i class="fa-regular fa-user"></i> Account</a></li>
+                </ul>
+            </div>
+            <div class="menu-group">
+                <h3 class="menu-title">Other</h3>
+                <ul>
+                    <li><a href="privacy.html" target="_blank" class="menu-item"><i class="fa-regular fa-file"></i> Privacy Policy</a></li>
+                    <li><a href="terms.html" target="_blank" class="menu-item"><i class="fa-regular fa-file"></i> Terms & Conditions</a></li>
+                </ul>
+            </div>
+        </div>
+    </aside>
+
+    <main class="main-content">
+        <header class="top-bar">
+            <h1 class="page-title" style="display: block;">Account</h1>
+        </header>
+
+        <div class="product-container">
+            <div id="profile-view" style="display:none; max-width:700px; margin: 20px auto; padding:30px; background:#fff; border:1px solid #e5e5e5; border-radius:12px;">
+                <h2 style="font-size: 20px; margin-bottom: 5px; color:#1d1d1f;" id="profile-welcome-title">User Account</h2>
+                <p id="profile-email-text" style="color:#86868b; font-size:13px; margin-bottom:15px;"></p>
+                <div id="profile-actions" style="margin-bottom: 25px;"></div>
+                <h3 style="font-size:14px; font-weight:600; text-transform:uppercase; color:#333; margin-bottom:12px; letter-spacing:0.5px;">Order History</h3>
+                <div id="orders-history-container"></div>
+            </div>
+
+            <div class="auth-window" id="auth-forms-window" style="max-width:380px; margin: 40px auto; padding:25px; border:1px solid #e5e5e5; background:#fff; border-radius:8px;">
+                <div style="display:flex; margin-bottom:25px; border-bottom:1px solid #eee;">
+                    <button id="tab-login-btn" onclick="switchTab('login')" style="flex:1; padding:12px; background:none; border:none; font-weight:600; cursor:pointer; border-bottom:2px solid #007aff;">Sign In</button>
+                    <button id="tab-reg-btn" onclick="switchTab('reg')" style="flex:1; padding:12px; background:none; border:none; font-weight:600; cursor:pointer; color:#777;">Register</button>
+                </div>
+                <div id="form-login">
+                    <div class="form-group"><input id="login-email" type="email" placeholder="Email Address"></div>
+                    <div class="form-group"><input id="login-password" type="password" placeholder="Password"></div>
+                    <button class="auth-btn" style="width:100%" onclick="handleLogin()">Sign In</button>
+                </div>
+                <div id="form-reg" style="display:none;">
+                    <div class="form-group"><input id="reg-name" type="text" placeholder="Full Name"></div>
+                    <div class="form-group"><input id="reg-email" type="email" placeholder="Email Address"></div>
+                    <div class="form-group"><input id="reg-password" type="password" placeholder="Create Password"></div>
+                    <button class="auth-btn" style="width:100%" onclick="handleRegister()">Create Account</button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="JS/models.js"></script>
+    <script src="JS/auth.js"></script>
+    <script src="JS/header.js"></script>
+</body>
+</html>

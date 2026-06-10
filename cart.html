@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shopping Cart - JPEGMAFIA Store</title>
+    <link rel="stylesheet" href="style-shop.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <aside class="sidebar">
+        <div class="window-controls">
+            <span class="dot red" onclick="window.location.href='index.html'"></span>
+            <span class="dot yellow"></span>
+            <span class="dot green"></span>
+        </div>
+        <div class="sidebar-menu">
+            <div class="menu-group">
+                <h3 class="menu-title">Navigation</h3>
+                <ul>
+                    <li><a href="index.html" class="menu-item"><i class="fa-solid fa-house"></i> Home</a></li>
+                    <li><a href="cart.html" class="menu-item" style="background-color: #dcdcdc;"><i class="fa-solid fa-cart-shopping"></i> Cart <span class="cart-count">0</span></a></li>
+                    <li><a href="auth.html" class="menu-item"><i class="fa-regular fa-user"></i> Account</a></li>
+                </ul>
+            </div>
+            <div class="menu-group">
+                <h3 class="menu-title">Other</h3>
+                <ul>
+                    <li><a href="privacy.html" target="_blank" class="menu-item"><i class="fa-regular fa-file"></i> Privacy Policy</a></li>
+                    <li><a href="terms.html" target="_blank" class="menu-item"><i class="fa-regular fa-file"></i> Terms & Conditions</a></li>
+                </ul>
+            </div>
+        </div>
+    </aside>
+
+    <main class="main-content">
+        <header class="top-bar">
+            <div class="nav-controls">
+                <button class="nav-arrow" onclick="window.location.href='index.html'"><i class="fa-solid fa-chevron-left"></i></button>
+            </div>
+            <h1 class="page-title" style="display: block;">Shopping Cart</h1>
+        </header>
+
+        <div class="product-container">
+            <div class="cart-wrapper">
+                <div class="finder-list-header" id="tableHeader">
+                    <span>Name</span>
+                    <span>Quantity</span>
+                    <span>Price</span>
+                    <span style="text-align: right;">Action</span>
+                </div>
+                <div id="cartItems" class="cart-items-list"></div>
+                <div class="mac-summary-panel">
+                    <div class="total-container">
+                        <span class="total-label">Total Amount</span>
+                        <span id="cartTotal" class="total-amount">₸0.00</span>
+                    </div>
+                    <button class="mac-btn-primary" id="checkoutBtn">
+                        <i class="fa-solid fa-credit-card" style="margin-right: 6px;"></i> Checkout Order
+                    </button>
+                </div>
+            </div>
+            <a href="index.html" class="mac-back-link">
+                <i class="fa-solid fa-chevron-left"></i> Continue Shopping
+            </a>
+        </div>
+
+        <footer class="status-bar">
+            <i class="fa-solid fa-hard-drive"></i>
+            <span>Jpegmafia HD</span>
+            <i class="fa-solid fa-chevron-right separator"></i>
+            <i class="fa-regular fa-folder"></i>
+            <span>Users</span>
+            <i class="fa-solid fa-chevron-right separator"></i>
+            <i class="fa-regular fa-folder"></i>
+            <span>Cart</span>
+        </footer>
+    </main>
+
+    <script src="JS/models.js"></script>
+    <script src="JS/header.js"></script>
+    <script src="JS/cart-page.js"></script>
+</body>
+</html>

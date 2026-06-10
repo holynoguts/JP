@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout - JPEGMAFIA Store</title>
+    <link rel="stylesheet" href="style-shop.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <aside class="sidebar">
+        <div class="window-controls">
+            <span class="dot red" onclick="window.location.href='cart.html'"></span>
+            <span class="dot yellow"></span>
+            <span class="dot green"></span>
+        </div>
+        <div class="sidebar-menu">
+            <div class="menu-group">
+                <h3 class="menu-title">Navigation</h3>
+                <ul>
+                    <li><a href="index.html" class="menu-item"><i class="fa-solid fa-house"></i> Home</a></li>
+                    <li><a href="cart.html" class="menu-item"><i class="fa-solid fa-cart-shopping"></i> Cart <span class="cart-count">0</span></a></li>
+                    <li><a href="auth.html" class="menu-item"><i class="fa-regular fa-user"></i> Account</a></li>
+                </ul>
+            </div>
+            <div class="menu-group">
+                <h3 class="menu-title">Other</h3>
+                <ul>
+                    <li><a href="privacy.html" target="_blank" class="menu-item"><i class="fa-regular fa-file"></i> Privacy Policy</a></li>
+                    <li><a href="terms.html" target="_blank" class="menu-item"><i class="fa-regular fa-file"></i> Terms & Conditions</a></li>
+                </ul>
+            </div>
+        </div>
+    </aside>
+
+    <main class="main-content">
+        <header class="top-bar">
+            <div class="nav-controls">
+                <button class="nav-arrow" onclick="window.location.href='cart.html'"><i class="fa-solid fa-chevron-left"></i></button>
+            </div>
+            <h1 class="page-title" style="display: block;">Checkout</h1>
+        </header>
+
+        <div class="product-container">
+            <div class="auth-window" style="max-width: 500px; margin: 20px auto; padding: 30px; border: 1px solid #e5e5e5; background: #fff; border-radius: 12px; box-shadow: 0 10px 30px rgba(0,0,0,0.05);">
+                <h2 style="font-size: 18px; margin-bottom: 20px; color: #1d1d1f; font-weight: 600; border-bottom: 1px solid #eee; padding-bottom: 10px;">Shipping & Payment</h2>
+                <form id="checkoutForm" onsubmit="processOrder(event)">
+                    <div class="form-group">
+                        <label>Full Name</label>
+                        <input type="text" id="order-name" required placeholder="John Doe">
+                    </div>
+                    <div class="form-group">
+                        <label>Delivery Address</label>
+                        <input type="text" id="order-address" required placeholder="123 Apple Ave, Almaty">
+                    </div>
+                    <div class="form-group">
+                        <label>Phone Number</label>
+                        <input type="tel" id="order-phone" required placeholder="+7 (707) 123-4567">
+                    </div>
+                    <div class="form-group">
+                        <label>Payment Method</label>
+                        <select id="order-payment" style="padding: 10px; border: 1px solid #ddd; border-radius: 4px; font-size: 14px; background: #fafafa; width: 100%;">
+                            <option value="Credit Card">Credit / Debit Card</option>
+                            <option value="Apple Pay">Apple Pay</option>
+                            <option value="PayPal">PayPal</option>
+                        </select>
+                    </div>
+                    <div style="margin-top: 25px; display: flex; justify-content: space-between; align-items: center; border-top: 1px solid #eee; padding-top: 20px;">
+                        <span id="checkoutTotal" style="font-size: 16px; font-weight: 700; font-family: monospace;">Total: ₸0.00</span>
+                        <button type="submit" class="mac-btn-primary">Confirm Order</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </main>
+
+    <script src="JS/models.js"></script>
+    <script src="JS/header.js"></script>
+    <script>
+        const cartData = new Cart();
+        document.addEventListener("DOMContentLoaded", () => {
+            const currentUser = JSON.parse(localStorage.getItem("currentUser"));
+            if (currentUser) {
+                document.getElementById("order-name").value = currentUser.name;
+            }
+            document.getElementById("checkoutTotal").textContent = `Total: ₸${cartData.total().toLocaleString()}.00`;
+        });
+
+        function processOrder(e) {
+            e.preventDefault();
+            if (cartData.items.length === 0) return;
+
+            const address = document.getElementById("order-address").value;
+            const payment = document.getElementById("order-payment").value;
+            const currentUser = JSON.parse(localStorage.getItem("currentUser"));
+            const userEmail = currentUser ? currentUser.email : "guest@store.os";
+
+            const newOrder = {
+                id: Date.now(),
+                userEmail: userEmail,
+                date: new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' }),
+                itemsCount: cartData.items.reduce((sum, item) => sum + item.quantity, 0),
+                total: cartData.total(),
+                address: address,
+                payment: payment
+            };
+
+            const ordersRegistry = JSON.parse(localStorage.getItem("ordersRegistry")) || [];
+            ordersRegistry.push(newOrder);
+            localStorage.setItem("ordersRegistry", JSON.stringify(ordersRegistry));
+            localStorage.removeItem("cart");
+            
+            alert("Order placed successfully!");
+            window.location.href = "index.html";
+        }
+    </script>
+</body>
+</html>
